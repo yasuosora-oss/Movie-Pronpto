@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"/>
+<title>Veo3 プロンプト最適化支援</title>
+<style>
+  body { font-family:sans-serif; max-width:700px; margin:30px auto;}
+  label { font-weight:bold; }
+  .item { margin-bottom:28px; }
+  textarea { width:100%; min-height:45px; margin-top:4px; }
+  select { width:100%; margin-top:4px; }
+  .example { background:#f5f5f5; border-left:4px solid #3399cc; margin:7px 0; padding:7px 13px; color:#222; font-size:0.98em;}
+  button { margin-top:18px;}
+</style>
+</head>
+<body>
+ <h1>Veo3 プロンプト最適化支援</h1>
+ <form id="promptForm">
+   <!-- 1. 被写体 -->
+   <div class="item">
+      <label>1. 被写体（Subject）</label><br>
+      <select id="subjectOption">
+        <option value="">--選択してください--</option>
+        <option>人間（男性）</option>
+        <option>人間（女性）</option>
+        <option>子供</option>
+        <option>お年寄り</option>
+        <option>犬</option>
+        <option>猫</option>
+        <option>鳥</option>
+        <option>物</option>
+        <option>複数の対象物</option>
+      </select>
+      <textarea id="subjectText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：優しい目と銀髪を持ち、手編みの青いショールをまとった年配の女性
+      </div>
+   </div>
+   <!-- 2. アクション -->
+   <div class="item">
+      <label>2. アクション（Action）</label><br>
+      <select id="actionOption">
+        <option value="">--選択してください--</option>
+        <option>歩く</option>
+        <option>走る</option>
+        <option>踊る</option>
+        <option>笑う</option>
+        <option>読む</option>
+        <option>料理する</option>
+        <option>髪をかく</option>
+        <option>少し頷く</option>
+        <option>花が咲く</option>
+        <option>氷が溶ける</option>
+      </select>
+      <textarea id="actionText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：女性が力強いコンテンポラリーダンスのシークエンスを披露。その動きは鋭く表現力豊か。優雅に空中に飛び上がり、流れるような動きで床に倒れこむ
+      </div>
+   </div>
+   <!-- 3. シーン/コンテクスト -->
+   <div class="item">
+      <label>3. シーン/コンテクスト（Scene/Context）</label><br>
+      <select id="sceneOption">
+        <option value="">--選択してください--</option>
+        <option>豪華な舞踏室</option>
+        <option>埃っぽい屋根裏部屋</option>
+        <option>日の当たるビーチ</option>
+        <option>夜明けの静かな山頂</option>
+        <option>ゴールデンアワー</option>
+        <option>夜明け</option>
+        <option>青空</option>
+        <option>小雨</option>
+        <option>中世の白の中庭</option>
+        <option>サイバーパンクな路地</option>
+        <option>濡れた歩道にネオンサイン</option>
+      </select>
+      <textarea id="sceneText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：夜のにぎやかな東京の通り。濡れた歩道にネオンサインが映り、小雨の中、色とりどりの傘を差す歩行者たち
+      </div>
+   </div>
+   <!-- 4. カメラアングル -->
+   <div class="item">
+      <label>4. カメラアングル（Camera angle）</label><br>
+      <select id="angleOption">
+        <option value="">--選択してください--</option>
+        <option>アイレベルショット</option>
+        <option>ローアングル</option>
+        <option>ハイアングル</option>
+        <option>バードアイ</option>
+        <option>虫の目</option>
+        <option>ダッチアングル</option>
+        <option>クローズアップ</option>
+        <option>ミディアムショット</option>
+        <option>ワイドショット</option>
+        <option>肩越し</option>
+        <option>主観ショット</option>
+      </select>
+      <textarea id="angleText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：スタジアムの照明が点滅する中、スラムダンクを狙うバスケットボール選手のダイナミックなローアングルショット
+      </div>
+   </div>
+   <!-- 5. カメラワーク -->
+   <div class="item">
+      <label>5. カメラワーク（Camera movements）</label><br>
+      <select id="movementOption">
+        <option value="">--選択してください--</option>
+        <option>固定</option>
+        <option>パン</option>
+        <option>ティルト</option>
+        <option>ドリー</option>
+        <option>トラック</option>
+        <option>ペデスタル</option>
+        <option>ズーム</option>
+        <option>クレーン</option>
+        <option>空撮・ドローン</option>
+        <option>手持ち</option>
+        <option>手振れ補正</option>
+        <option>ウェップパン</option>
+        <option>アークショット</option>
+      </select>
+      <textarea id="movementText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：トレンチコートを着た女性が、雨に濡れて夜の街路を自信たっぷりに歩く姿を、なめらかなトラッキングショットで捉える。カメラは彼女の歩調に合わせて動き、水たまりに映るネオンサインの反射を捉える
+      </div>
+   </div>
+   <!-- 6. レンズ & 光学効果 -->
+   <div class="item">
+      <label>6. レンズ & 光学効果（Lens & optical effects）</label><br>
+      <select id="lensOption">
+        <option value="">--選択してください--</option>
+        <option>広角レンズ（24mm）</option>
+        <option>望遠レンズ（85mm）</option>
+        <option>望遠レンズ（200mm）</option>
+        <option>浅い被写界深度</option>
+        <option>深い被写界深度</option>
+        <option>レンズフレア</option>
+        <option>ラックフォーカス</option>
+        <option>魚眼レンズ</option>
+        <option>めまい効果（ドリーズームイン）</option>
+      </select>
+      <textarea id="lensText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：夜のカフェに座る女性を、非常に浅い被写界深度で捉える映画的なクローズアップポートレート。彼女の顔はシャープにフォーカスされ、背後の窓の外の街の明かりは柔らかく美しいボケの円へと変化している
+      </div>
+   </div>
+   <!-- 7. ビジュアルスタイル & 美学 -->
+   <div class="item">
+      <label>7. ビジュアルスタイル & 美学（Visual style & aesthetics）</label><br>
+      <select id="styleOption">
+        <option value="">--選択してください--</option>
+        <option>自然光</option>
+        <option>人工光</option>
+        <option>映画照明</option>
+        <option>特殊効果</option>
+        <option>喜び</option>
+        <option>悲しみ</option>
+        <option>緊張感</option>
+        <option>静寂</option>
+        <option>壮大</option>
+        <option>未来/SF</option>
+        <option>ヴィンテージ/メトロ</option>
+        <option>ロマンティック</option>
+        <option>ホラー</option>
+        <option>アニメーション</option>
+        <option>フォトリアリスティック</option>
+      </select>
+      <textarea id="styleText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：未来的な都市で夕暮れ時に、ネオノワール調の演出で照明と雰囲気を際立たせる
+      </div>
+   </div>
+   <!-- 8. 時間的要素 -->
+   <div class="item">
+      <label>8. 時間的要素（Temporal elements）</label><br>
+      <select id="temporalOption">
+        <option value="">--選択してください--</option>
+        <option>スローモーション</option>
+        <option>タイムラプス</option>
+        <option>花のつぼみが開く</option>
+        <option>ろうそくの灯が消える</option>
+        <option>夜明け</option>
+        <option>脈動する光</option>
+        <option>リズミカルな動き</option>
+      </select>
+      <textarea id="temporalText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：赤いバラのつぼみのクローズアップ。花びらがきつく閉じている。カメラは静止したまま、花がゆっくりと優雅に開いていく様子を捉えている
+      </div>
+   </div>
+   <!-- 9. オーディオ -->
+   <div class="item">
+      <label>9. オーディオ（Audio）</label><br>
+      <select id="audioOption">
+        <option value="">--選択してください--</option>
+        <option>効果音</option>
+        <option>環境音</option>
+        <option>会話</option>
+        <option>ナレーション</option>
+        <option>雨音</option>
+        <option>サイレン</option>
+        <option>波音</option>
+        <option>雑踏</option>
+        <option>時計の音</option>
+        <option>ページをめくる音</option>
+      </select>
+      <textarea id="audioText" placeholder="自由に記載できます"></textarea>
+      <div class="example">
+        記載例：取調室での会話の合間に、壁掛け時計のゆっくりとしたカチカチという音と、窓に当たるかすかな雨音だけが静かに響いている
+      </div>
+   </div>
+   <button type="button" onclick="generatePrompt()">プロンプト生成</button>
+ </form>
+ <h2>生成されたプロンプト</h2>
+ <textarea id="finalPrompt" readonly style="width:100%; min-height:120px;"></textarea>
+ <button onclick="copyPrompt()">コピー</button>
+ <script>
+function generatePrompt() {
+  let out = "";
+  function getVal(opt, txt, name){
+    let val = document.getElementById(opt).value;
+    let fr = document.getElementById(txt).value;
+    if(val || fr) return name+": "+[val, fr].filter(s=>s).join("、")+"\n";
+    else return "";
+  }
+  out += getVal("subjectOption", "subjectText", "Subject");
+  out += getVal("actionOption", "actionText", "Action");
+  out += getVal("sceneOption", "sceneText", "Scene/Context");
+  out += getVal("angleOption", "angleText", "Camera angle");
+  out += getVal("movementOption", "movementText", "Camera movements");
+  out += getVal("lensOption", "lensText", "Lens & optical effects");
+  out += getVal("styleOption", "styleText", "Visual style & aesthetics");
+  out += getVal("temporalOption", "temporalText", "Temporal elements");
+  out += getVal("audioOption", "audioText", "Audio");
+  document.getElementById('finalPrompt').value = out.trim();
+}
+function copyPrompt(){
+  navigator.clipboard.writeText(document.getElementById('finalPrompt').value);
+}
+ </script>
+</body>
+</html>
